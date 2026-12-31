@@ -10,15 +10,24 @@ Description: Extends the 'measure' package to thermal analysis, where a result
     Work starts with differential scanning calorimetry. Results keep the
     heating segment, sign convention and mass behind each value.
 License: MIT + file LICENSE
+Copyright: See inst/COPYRIGHTS for the example data.
 URL: https://jameshwade.github.io/measure.thermal/,
     https://github.com/JamesHWade/measure.thermal
 BugReports: https://github.com/JamesHWade/measure.thermal/issues
 Depends:
     R (>= 4.5.0)
 Imports:
-    measure (>= 0.0.1.9004)
+    cli,
+    ggplot2,
+    measure (>= 0.0.1.9004),
+    rlang (>= 1.2.0),
+    tibble
 Suggests:
+    knitr,
+    rmarkdown,
     testthat (>= 3.0.0)
+VignetteBuilder:
+    knitr
 Remotes:
     JamesHWade/measure
 Config/testthat/edition: 3
