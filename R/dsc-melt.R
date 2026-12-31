@@ -6,7 +6,9 @@
 #'
 #' @section What is reported:
 #' The peak temperature is the apex of the melting peak. It is not the onset,
-#' which is the usual melting temperature of a pure metal or small molecule.
+#' which is the usual melting temperature of a pure metal or small molecule. If the
+#' largest signal repeats on neighboring points, the middle one is used. If it
+#' occurs at separate temperatures, the first one reached is used and a note says so.
 #'
 #' The baseline joins the first and last points between `from` and `to`, and is
 #' straight in time. Enthalpy is the area above it over time, by the trapezoid
@@ -104,7 +106,10 @@ measure_dsc_melt <- function(segment, from, to) {
     data$endotherm[window] <- endotherm
     area <- trapezoid(x, endotherm)
     if (identical(segment$direction, "heating")) {
-      problems <- rbind(problems, signal_problems(x, endotherm, area))
+      problems <- rbind(
+        problems,
+        signal_problems(x, data$temperature[window], endotherm, area)
+      )
     }
   }
 
@@ -126,9 +131,8 @@ measure_dsc_melt <- function(segment, from, to) {
     } else {
       "not_reported"
     },
-    # Rounded exports often repeat the largest value, so take the middle one.
     peak_temperature = if (has_event) {
-      stats::median(at[data$endotherm[window] == max(data$endotherm[window])])
+      apex_temperatures(at, data$endotherm[window])[1]
     } else {
       NA_real_
     },
@@ -460,7 +464,16 @@ event_problems <- function(segment, heat_flow) {
   )
 }
 
-signal_problems <- function(x, endotherm, area) {
+# One temperature for each separate place where the signal is largest. Rounded
+# exports often repeat the largest value on neighboring points, so each run of
+# neighbors counts once, at its middle.
+apex_temperatures <- function(temperature, endotherm) {
+  tied <- which(endotherm == max(endotherm))
+  run <- cumsum(c(TRUE, diff(tied) > 1))
+  unname(vapply(split(temperature[tied], run), stats::median, 0))
+}
+
+signal_problems <- function(x, temperature, endotherm, area) {
   if (area <= 0 || max(endotherm) <= 0) {
     return(problem(
       "not_endothermic",
@@ -471,18 +484,34 @@ signal_problems <- function(x, endotherm, area) {
       )
     ))
   }
+  apex <- apex_temperatures(temperature, endotherm)
   below <- -trapezoid(x, pmin(endotherm, 0)) / trapezoid(x, pmax(endotherm, 0))
-  if (below > 0.01) {
-    problem(
-      "below_baseline",
-      "note",
-      paste0(
-        "Part of the curve lies on the exothermic side of the baseline (",
-        signif(100 * below, 2),
-        "% of the endothermic area). Check the limits."
+  rbind(
+    if (length(apex) > 1) {
+      problem(
+        "repeated_maximum",
+        "note",
+        paste0(
+          "The largest signal occurs at ",
+          length(apex),
+          " separate temperatures, from ",
+          sprintf("%.2f to %.2f", min(apex), max(apex)),
+          ". The first one reached is reported."
+        )
       )
-    )
-  }
+    },
+    if (below > 0.01) {
+      problem(
+        "below_baseline",
+        "note",
+        paste0(
+          "Part of the curve lies on the exothermic side of the baseline (",
+          signif(100 * below, 2),
+          "% of the endothermic area). Check the limits."
+        )
+      )
+    }
+  )
 }
 
 problem <- function(code, effect, message) {

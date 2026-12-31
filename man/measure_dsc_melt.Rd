@@ -54,7 +54,9 @@ baseline and, if the units allow it, the enthalpy per gram.
 \section{What is reported}{
 
 The peak temperature is the apex of the melting peak. It is not the onset,
-which is the usual melting temperature of a pure metal or small molecule.
+which is the usual melting temperature of a pure metal or small molecule. If the
+largest signal repeats on neighboring points, the middle one is used. If it
+occurs at separate temperatures, the first one reached is used and a note says so.
 
 The baseline joins the first and last points between \code{from} and \code{to}, and is
 straight in time. Enthalpy is the area above it over time, by the trapezoid

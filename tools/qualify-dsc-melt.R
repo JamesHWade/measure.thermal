@@ -25,7 +25,9 @@ temperature_tolerance <- 0.05
 
 # The first [step] of a TRIOS text export: four header lines, then tab-separated
 # time, temperature and heat flow. Printed times are rounded to 0.01 min, so time
-# is rebuilt from the 0.1 s sampling interval in the file header.
+# is rebuilt from the 0.1 s sampling interval in the file header. The core reader
+# rejects the repeated times. Replace this function when core reads TRIOS files
+# (https://github.com/JamesHWade/measure/issues/58).
 read_first_step <- function(path, sample_id) {
   lines <- sub("\r$", "", readLines(path, encoding = "UTF-8", warn = FALSE))
   steps <- c(which(lines == "[step]"), length(lines) + 1)

@@ -196,7 +196,24 @@ test_that("a repeated maximum gives the middle temperature", {
     dsc_record(time, 100 + time, heat_flow),
     exotherm = "down"
   )
-  expect_equal(measure_dsc_melt(segment, 110, 190)$event$peak_temperature, 150)
+  melt <- measure_dsc_melt(segment, 110, 190)
+  expect_equal(melt$event$peak_temperature, 150)
+  expect_equal(nrow(melt$diagnostics), 0)
+})
+
+test_that("equal separate peaks report one apex, not the valley between them", {
+  time <- 0:100
+  heat_flow <- pmax(0, 10 - abs(time - 30)) + pmax(0, 10 - abs(time - 70))
+  segment <- measure_dsc_segment(
+    dsc_record(time, 100 + time, heat_flow),
+    exotherm = "down"
+  )
+  melt <- measure_dsc_melt(segment, 110, 190)
+
+  expect_equal(melt$event$status, "reported")
+  expect_equal(melt$event$peak_temperature, 130)
+  expect_equal(codes(melt), "repeated_maximum")
+  expect_match(melt$diagnostics$message, "130.00 to 170.00", fixed = TRUE)
 })
 
 test_that("limits are checked against the segment", {
