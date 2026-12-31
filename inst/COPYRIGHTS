@@ -1,0 +1,15 @@
+Example data in inst/extdata
+============================
+
+Files: pa66-heating.txt, pa66-cooling.txt
+Source: Krause, B. (2025). Zenodo. https://doi.org/10.5281/zenodo.15845146
+        File PAwithoutCNT.zip
+Used in: Krause, B., Kroschwald, L., and Pötschke, P. (2019). Polymers, 11, 122.
+        https://doi.org/10.3390/polym11010122
+License: Creative Commons Attribution 4.0 International (CC BY 4.0)
+        https://creativecommons.org/licenses/by/4.0/
+
+The files were changed for this package. Rows outside 150 to 290 degrees Celsius,
+the sensitivity column and the operator line were removed. The text was converted
+to UTF-8 and the column names were corrected. The remaining values are as published.
+The script data-raw/pa66-dsc.R in the source repository makes these changes.

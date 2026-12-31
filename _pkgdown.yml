@@ -9,3 +9,12 @@ template:
 home:
   title: measure.thermal
   description: Thermal analysis extensions for the measure package
+
+reference:
+  - title: Differential scanning calorimetry
+    contents:
+      - measure_dsc_segment
+      - measure_dsc_melt
+  - title: Example data
+    contents:
+      - pa66-dsc
