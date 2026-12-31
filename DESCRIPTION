@@ -2,7 +2,7 @@ Package: measure.thermal
 Title: Thermal Analysis Extensions for the Measure Package
 Version: 0.0.0.9000
 Authors@R:
-    person("James", "Wade", , "6314313+JamesHWade@users.noreply.github.com",
+    person("James", "Wade", , "github@jameshwade.com",
            role = c("aut", "cre", "cph"),
            comment = c(ORCID = "0000-0002-9740-1905"))
 Description: Extends the 'measure' package to thermal analysis, where a result
