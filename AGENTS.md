@@ -14,9 +14,12 @@ reasoning is in [measure
 \#44](https://github.com/JamesHWade/measure/issues/44) and [measure
 \#52](https://github.com/JamesHWade/measure/issues/52).
 
-- Take a core `measure_record()` as input. Read files with core readers.
-  A reader for a vendor format belongs with [measure
-  \#58](https://github.com/JamesHWade/measure/issues/58).
+- Take a core `measure_record()` as input. Package code, examples and
+  articles read files with core readers. A reader for a vendor format
+  belongs with [measure
+  \#58](https://github.com/JamesHWade/measure/issues/58). A script under
+  `tools/` may parse a file that core cannot read yet, for that
+  comparison only.
 - Do not guess the sign convention, mass, units or heating rate. If one
   is missing, withhold the results that need it and say why.
 - Work out heating or cooling from time. Some exports list a cooling

@@ -16,6 +16,10 @@
 
     <div id="navbar" class="collapse navbar-collapse ms-3">
       <ul class="navbar-nav me-auto"><li class="nav-item"><a class="nav-link" href="reference/index.html">Reference</a></li>
+<li class="nav-item dropdown">
+  <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
+  <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="articles/dsc-melting.html">Measure a DSC melting event</a></li>
+  </ul></li>
 <li class="nav-item"><a class="nav-link" href="news/index.html">Changelog</a></li>
       </ul><ul class="navbar-nav"><li class="nav-item"><form class="form-inline" role="search">
  <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="search.json"></form></li>
@@ -44,7 +48,7 @@
 <div class="section level2">
 <h2 id="what-belongs-here">What belongs here<a class="anchor" aria-label="anchor" href="#what-belongs-here"></a></h2>
 <p>measure.thermal is a technique pack for <a href="https://github.com/JamesHWade/measure" class="external-link">measure</a>. Core measure owns curve records, text import, general baselines and peaks, and result tables. This package owns the work that needs thermal analysis knowledge: which way a segment runs, the heat-flow sign, the time or heating-rate basis, mass normalization and what counts as an event. The reasoning is in <a href="https://github.com/JamesHWade/measure/issues/44" class="external-link">measure #44</a> and <a href="https://github.com/JamesHWade/measure/issues/52" class="external-link">measure #52</a>.</p>
-<ul><li>Take a core <code>measure_record()</code> as input. Read files with core readers. A reader for a vendor format belongs with <a href="https://github.com/JamesHWade/measure/issues/58" class="external-link">measure #58</a>.</li>
+<ul><li>Take a core <code>measure_record()</code> as input. Package code, examples and articles read files with core readers. A reader for a vendor format belongs with <a href="https://github.com/JamesHWade/measure/issues/58" class="external-link">measure #58</a>. A script under <code>tools/</code> may parse a file that core cannot read yet, for that comparison only.</li>
 <li>Do not guess the sign convention, mass, units or heating rate. If one is missing, withhold the results that need it and say why.</li>
 <li>Work out heating or cooling from time. Some exports list a cooling segment backward, so row order is not evidence.</li>
 <li>Name the temperature you report. A peak temperature is not an onset.</li>
