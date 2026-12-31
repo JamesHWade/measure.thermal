@@ -1,0 +1,11 @@
+url: https://jameshwade.github.io/measure.thermal/
+
+template:
+  bootstrap: 5
+  bslib:
+    primary: "#B45309"
+  light-switch: true
+
+home:
+  title: measure.thermal
+  description: Thermal analysis extensions for the measure package
